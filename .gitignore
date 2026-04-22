@@ -21,6 +21,10 @@
 /admin/uploads/**
 !/admin/uploads/**/.htaccess
 
+# Database dumps and backups
+/admin/plant.sql
+/database/backups/
+
 # Embedded third-party source checkout
 /admin/asset/grapesjs-plugins/grapesjs/
 
