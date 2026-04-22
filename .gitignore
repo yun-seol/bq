@@ -1,0 +1,32 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies and local tooling
+/vendor/
+/basic-example/vendor/
+/composer.phar
+
+# Runtime logs and generated files
+/logs/*.log
+/storage/logs/
+
+# User uploads and generated media
+/uploads/**
+!/uploads/.htaccess
+!/uploads/**/.htaccess
+/front/uploads/**
+!/front/uploads/**/.htaccess
+/admin/uploads/**
+!/admin/uploads/**/.htaccess
+
+# Embedded third-party source checkout
+/admin/asset/grapesjs-plugins/grapesjs/
+
+# GitHub file size limit
+/front/assets/images/내부7.mp4
+
+# OS files
+.DS_Store
+Thumbs.db

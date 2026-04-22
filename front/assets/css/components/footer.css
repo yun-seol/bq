@@ -1,0 +1,78 @@
+/* Footer Theme: Starbucks Green and utilities */
+
+.site-footer.theme-green {
+  --footer-bg: #00704A; /* Starbucks Green */
+  --footer-text: #e6f4ee;
+  --footer-link: #ffffff;
+  --footer-link-muted: #c7e7dc;
+  --footer-border: rgba(255,255,255,0.15);
+
+  background: var(--footer-bg);
+  color: var(--footer-text);
+}
+
+.site-footer.theme-green .footer-main {
+  padding: 48px 0;
+}
+
+.site-footer.theme-green .footer-logo-text { color: #ffffff; }
+.site-footer.theme-green .footer-description { color: var(--footer-text); }
+
+.site-footer.theme-green .footer-section-title {
+  color: #ffffff;
+  border-bottom: 1px solid var(--footer-border);
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+
+.site-footer.theme-green a { color: var(--footer-link); }
+.site-footer.theme-green a:hover { text-decoration: underline; }
+
+.site-footer.theme-green .footer-menu li + li { margin-top: 8px; }
+
+.site-footer.theme-green .guide-title { color: #fff; }
+.site-footer.theme-green .guide-details p,
+.site-footer.theme-green .guide-note { color: var(--footer-text); }
+
+.site-footer.theme-green .contact-item { display: flex; gap: 10px; margin-bottom: 10px; }
+.site-footer.theme-green .contact-details h4 { color: #fff; margin-bottom: 4px; }
+.site-footer.theme-green .contact-details a,
+.site-footer.theme-green .contact-details address,
+.site-footer.theme-green .contact-details span { color: var(--footer-text); font-style: normal; }
+
+/* Footer bottom */
+.site-footer.theme-green .footer-bottom { border-top: 1px solid var(--footer-border); }
+.site-footer.theme-green .footer-bottom-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px 0;
+}
+
+.site-footer.theme-green .footer-policies { display: flex; flex-wrap: wrap; gap: 12px 16px; }
+.site-footer.theme-green .footer-policies a { color: var(--footer-link-muted); font-size: 14px; }
+
+/* Footer Shortcut Select */
+.footer-shortcut { display: flex; align-items: center; gap: 10px; }
+.shortcut-label { color: #ffffff; font-size: 14px; }
+.shortcut-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background: #ffffff url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"%2300704A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"6 9 12 15 18 9\"/></svg>') no-repeat right 10px center/16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 8px 36px 8px 12px;
+  color: #0f172a;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .site-footer.theme-green .footer-bottom-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .footer-shortcut { width: 100%; }
+  .shortcut-select { width: 100%; }
+}

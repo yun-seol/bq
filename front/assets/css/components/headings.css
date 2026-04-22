@@ -1,0 +1,13 @@
+/* Components: Headings
+   Usage: .c-heading wraps semantic headings to give consistent style
+*/
+.c-heading { font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 0.75em; }
+.c-heading--sub { font-size: 1.25rem; font-weight: 600; color: #374151; margin: 0.5em 0; }
+
+/* Section and container helpers for builder templates */
+.section { padding: 48px 0; }
+.section .container { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; gap: 8px; background: #2563eb; color: #fff; padding: 10px 16px; border-radius: 6px; text-decoration: none; font-weight: 600; }
+.btn:hover { background: #1e40af; }

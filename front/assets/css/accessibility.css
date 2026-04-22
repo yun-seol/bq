@@ -1,0 +1,712 @@
+/**
+ * KWCAG 2.1/2.2 웹접근성 준수 스타일시트
+ * 인식의 용이성, 운용의 용이성, 이해의 용이성, 견고성을 모두 고려한 접근성 CSS
+ */
+
+/* =============================================================================
+   1. 스크린 리더 전용 텍스트 (Screen Reader Only)
+   ============================================================================= */
+.sr-only {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+/* 포커스 시에만 보이는 스크린 리더 텍스트 */
+.sr-only-focusable:focus,
+.sr-only-focusable:active {
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    padding: 0.5rem 1rem !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    clip: auto !important;
+    white-space: normal !important;
+    background-color: #000 !important;
+    color: #fff !important;
+    text-decoration: none !important;
+    border-radius: 4px !important;
+    z-index: 999999 !important;
+}
+
+/* =============================================================================
+   2. 키보드 포커스 인디케이터
+   ============================================================================= */
+/* 기본 포커스 스타일 제거 */
+*:focus {
+    outline: none;
+}
+
+/* 커스텀 포커스 링 */
+.focus-visible,
+*:focus-visible,
+.keyboard-focus {
+    outline: 3px solid var(--focus-color, #4A90E2) !important;
+    outline-offset: 2px !important;
+    border-radius: 4px !important;
+    box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2) !important;
+}
+
+/* 인터랙티브 요소들의 포커스 스타일 */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible,
+[role="button"]:focus-visible,
+[role="link"]:focus-visible,
+[role="tab"]:focus-visible,
+[role="menuitem"]:focus-visible {
+    outline: 3px solid var(--focus-color, #4A90E2) !important;
+    outline-offset: 2px !important;
+    position: relative;
+    z-index: 1;
+}
+
+/* 다크 배경에서의 포커스 색상 */
+.bg-dark *:focus-visible,
+.dark-theme *:focus-visible,
+[data-theme="dark"] *:focus-visible {
+    --focus-color: #87CEEB;
+}
+
+/* =============================================================================
+   3. Skip Navigation Links
+   ============================================================================= */
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 6px;
+    background: #000;
+    color: #fff;
+    padding: 8px 16px;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 0 0 4px 4px;
+    z-index: 100000;
+    transition: top 0.3s ease;
+}
+
+.skip-link:focus {
+    top: 0;
+    outline: 3px solid #4A90E2;
+}
+
+/* 추가 스킵 링크들 */
+.skip-navigation {
+    position: absolute;
+    top: -1000px;
+    left: -1000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.skip-navigation:focus {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: auto;
+    height: auto;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.9);
+    color: #fff;
+    z-index: 100001;
+    border-radius: 0 0 8px 0;
+}
+
+/* =============================================================================
+   4. 고대비 모드 (High Contrast Mode)
+   ============================================================================= */
+.high-contrast {
+    --bg-color: #000000;
+    --text-color: #ffffff;
+    --link-color: #ffff00;
+    --visited-color: #ff00ff;
+    --focus-color: #00ffff;
+    --border-color: #ffffff;
+    --error-color: #ff0000;
+    --success-color: #00ff00;
+    --warning-color: #ffff00;
+}
+
+.high-contrast,
+.high-contrast * {
+    background-color: var(--bg-color) !important;
+    color: var(--text-color) !important;
+    border-color: var(--border-color) !important;
+}
+
+.high-contrast a,
+.high-contrast .link {
+    color: var(--link-color) !important;
+    text-decoration: underline !important;
+}
+
+.high-contrast a:visited {
+    color: var(--visited-color) !important;
+}
+
+.high-contrast a:focus,
+.high-contrast a:hover {
+    color: var(--focus-color) !important;
+    background-color: var(--focus-color) !important;
+    color: var(--bg-color) !important;
+}
+
+.high-contrast img,
+.high-contrast svg {
+    filter: invert(1) contrast(2);
+}
+
+.high-contrast .btn {
+    border: 2px solid var(--border-color) !important;
+    background: var(--bg-color) !important;
+    color: var(--text-color) !important;
+}
+
+.high-contrast .btn:hover,
+.high-contrast .btn:focus {
+    background: var(--text-color) !important;
+    color: var(--bg-color) !important;
+}
+
+/* =============================================================================
+   5. 텍스트 크기 조절 지원
+   ============================================================================= */
+.text-size-small {
+    font-size: 0.875em;
+}
+
+.text-size-normal {
+    font-size: 1em;
+}
+
+.text-size-large {
+    font-size: 1.125em;
+}
+
+.text-size-xlarge {
+    font-size: 1.25em;
+}
+
+.text-size-xxlarge {
+    font-size: 1.5em;
+}
+
+/* 텍스트 크기 증가 시 레이아웃 조정 */
+@media screen and (min-width: 1px) {
+    .text-size-large,
+    .text-size-xlarge,
+    .text-size-xxlarge {
+        line-height: 1.6;
+    }
+    
+    .text-size-xlarge .container,
+    .text-size-xxlarge .container {
+        max-width: none;
+        padding: 0 2rem;
+    }
+    
+    .text-size-xxlarge .grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+}
+
+/* =============================================================================
+   6. 색상 대비 향상
+   ============================================================================= */
+/* WCAG AA 기준 4.5:1 대비율 확보 */
+.low-contrast-fix {
+    color: #333333;
+    background-color: #ffffff;
+}
+
+.medium-contrast {
+    color: #1a1a1a;
+    background-color: #f8f9fa;
+}
+
+.high-contrast-text {
+    color: #000000 !important;
+    background-color: #ffffff !important;
+    border: 1px solid #000000;
+}
+
+/* 링크 색상 대비 개선 */
+a {
+    color: #0066cc;
+}
+
+a:visited {
+    color: #8b1538;
+}
+
+a:hover,
+a:focus {
+    color: #004499;
+    text-decoration: underline;
+}
+
+/* 버튼 대비 개선 */
+.btn {
+    border: 1px solid transparent;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0.75rem 1.5rem;
+}
+
+.btn-primary {
+    background-color: #0056b3;
+    border-color: #004085;
+    color: #ffffff;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: #004085;
+    border-color: #003266;
+}
+
+/* =============================================================================
+   7. 모션 감소 (Reduced Motion)
+   ============================================================================= */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+    
+    /* 중요한 애니메이션만 유지 (접근성 관련) */
+    .focus-visible,
+    *:focus-visible {
+        transition: outline 0.15s ease !important;
+    }
+    
+    /* 스크롤 기반 애니메이션 제거 */
+    [data-animate],
+    [data-parallax],
+    .parallax,
+    .scroll-animate {
+        transform: none !important;
+        opacity: 1 !important;
+    }
+}
+
+/* 사용자가 모션을 선호하지 않는 경우 */
+.no-motion *,
+.no-motion *::before,
+.no-motion *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+}
+
+/* =============================================================================
+   8. 터치 타겟 크기 (Touch Target Size)
+   ============================================================================= */
+/* WCAG 2.1 AA: 최소 44x44px 터치 영역 */
+button,
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+a,
+[role="button"],
+[role="link"],
+[tabindex="0"],
+.clickable,
+.touchable {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 작은 아이콘 버튼들의 터치 영역 확장 */
+.icon-button,
+.btn-icon,
+.close-button {
+    position: relative;
+    min-height: 44px;
+    min-width: 44px;
+}
+
+.icon-button::before,
+.btn-icon::before,
+.close-button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+}
+
+/* =============================================================================
+   9. 폼 접근성 향상
+   ============================================================================= */
+/* 라벨과 입력 필드 연결 */
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #333;
+}
+
+label.required::after {
+    content: ' *';
+    color: #d32f2f;
+    font-weight: bold;
+}
+
+/* 입력 필드 스타일 */
+input,
+textarea,
+select {
+    border: 2px solid #ccc;
+    border-radius: 4px;
+    padding: 0.75rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: #4A90E2;
+    outline: 3px solid rgba(74, 144, 226, 0.2);
+    outline-offset: 2px;
+}
+
+/* 에러 상태 */
+.form-error input,
+.form-error textarea,
+.form-error select,
+input[aria-invalid="true"],
+textarea[aria-invalid="true"],
+select[aria-invalid="true"] {
+    border-color: #d32f2f;
+    background-color: #ffebee;
+}
+
+/* 에러 메시지 */
+.error-message,
+[role="alert"] {
+    color: #d32f2f;
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.error-message::before {
+    content: '⚠';
+    color: #d32f2f;
+    font-weight: bold;
+}
+
+/* 도움말 텍스트 */
+.help-text,
+[id$="-help"] {
+    font-size: 0.875rem;
+    color: #666;
+    margin-top: 0.25rem;
+}
+
+/* =============================================================================
+   10. 테이블 접근성
+   ============================================================================= */
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 1rem 0;
+}
+
+th,
+td {
+    border: 1px solid #ddd;
+    padding: 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    color: #333;
+}
+
+/* 테이블 캡션 */
+caption {
+    caption-side: top;
+    text-align: left;
+    font-weight: 600;
+    font-size: 1.125rem;
+    margin-bottom: 0.5rem;
+    color: #333;
+}
+
+/* 스크롤 가능한 테이블 */
+.table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.table-responsive:focus {
+    outline: 3px solid #4A90E2;
+    outline-offset: 2px;
+}
+
+/* =============================================================================
+   11. ARIA 라이브 리전
+   ============================================================================= */
+[aria-live="polite"],
+[aria-live="assertive"],
+[role="status"],
+[role="alert"] {
+    position: relative;
+}
+
+.live-region {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.live-region.announce {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: 1rem;
+    background: #e3f2fd;
+    border: 1px solid #2196f3;
+    border-radius: 4px;
+    margin: 1rem 0;
+}
+
+/* =============================================================================
+   12. 다크 테마 지원
+   ============================================================================= */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-color: #121212;
+        --text-color: #ffffff;
+        --link-color: #87ceeb;
+        --focus-color: #87ceeb;
+        --border-color: #333333;
+    }
+}
+
+.dark-theme {
+    background-color: #121212;
+    color: #ffffff;
+}
+
+.dark-theme a {
+    color: #87ceeb;
+}
+
+.dark-theme input,
+.dark-theme textarea,
+.dark-theme select {
+    background-color: #2d2d2d;
+    border-color: #404040;
+    color: #ffffff;
+}
+
+.dark-theme input:focus,
+.dark-theme textarea:focus,
+.dark-theme select:focus {
+    border-color: #87ceeb;
+}
+
+/* =============================================================================
+   13. 프린트 접근성
+   ============================================================================= */
+@media print {
+    .no-print,
+    .skip-link,
+    .mobile-menu-toggle,
+    .search-toggle,
+    [aria-hidden="true"] {
+        display: none !important;
+    }
+    
+    a[href^="http"]:after {
+        content: " (" attr(href) ")";
+        font-size: 0.8em;
+        color: #666;
+    }
+    
+    * {
+        background: white !important;
+        color: black !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+    }
+}
+
+/* =============================================================================
+   14. 접근성 도구 컨트롤
+   ============================================================================= */
+.accessibility-controls {
+    position: fixed;
+    top: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.9);
+    color: white;
+    padding: 1rem;
+    border-radius: 0 0 0 8px;
+    z-index: 10000;
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.accessibility-controls button {
+    background: #4A90E2;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.875rem;
+    min-height: 44px;
+}
+
+.accessibility-controls button:hover,
+.accessibility-controls button:focus {
+    background: #357abd;
+    outline: 2px solid white;
+    outline-offset: 2px;
+}
+
+.accessibility-controls.collapsed {
+    width: auto;
+    height: 44px;
+    overflow: hidden;
+}
+
+.accessibility-controls.collapsed button:not(.toggle-controls) {
+    display: none;
+}
+
+/* =============================================================================
+   15. 반응형 접근성
+   ============================================================================= */
+@media (max-width: 768px) {
+    /* 모바일에서 터치 영역 확대 */
+    button,
+    a,
+    input,
+    [role="button"] {
+        min-height: 48px;
+        min-width: 48px;
+        padding: 0.75rem;
+    }
+    
+    /* 모바일 포커스 스타일 조정 */
+    *:focus-visible {
+        outline-width: 4px;
+        outline-offset: 3px;
+    }
+    
+    /* 접근성 컨트롤 모바일 조정 */
+    .accessibility-controls {
+        position: relative;
+        flex-direction: column;
+        border-radius: 8px;
+        margin: 1rem;
+    }
+}
+
+/* =============================================================================
+   16. Windows 고대비 모드 대응
+   ============================================================================= */
+@media (prefers-contrast: high) {
+    * {
+        border-color: ButtonText !important;
+    }
+    
+    button {
+        border: 2px solid ButtonText !important;
+        background: ButtonFace !important;
+        color: ButtonText !important;
+    }
+    
+    a {
+        color: LinkText !important;
+    }
+    
+    a:visited {
+        color: VisitedText !important;
+    }
+}
+
+/* =============================================================================
+   17. 추가 유틸리티 클래스
+   ============================================================================= */
+/* 숨기기/보이기 */
+.visually-hidden {
+    @extend .sr-only;
+}
+
+.hide-on-focus:focus {
+    position: absolute;
+    left: -9999px;
+}
+
+/* 색상 구분 없이 정보 전달 */
+.colorblind-safe::before {
+    content: attr(data-symbol) ' ';
+    font-weight: bold;
+}
+
+.status-success::before {
+    content: '✓ ';
+    color: #28a745;
+}
+
+.status-error::before {
+    content: '✗ ';
+    color: #dc3545;
+}
+
+.status-warning::before {
+    content: '⚠ ';
+    color: #ffc107;
+}
+
+/* 키보드 사용자만을 위한 스타일 */
+.keyboard-user *:focus {
+    outline: 3px solid #4A90E2 !important;
+    outline-offset: 2px !important;
+}
+
+/* 마우스 사용자는 포커스 링 제거 */
+.mouse-user *:focus {
+    outline: none !important;
+}

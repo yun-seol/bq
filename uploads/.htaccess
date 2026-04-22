@@ -1,0 +1,18 @@
+# Security for uploads directory
+Options -Indexes
+
+# Deny execution of scripts in uploads
+<FilesMatch "\.(php|phar|phtml|shtml|cgi|pl|py|sh|bin)$">
+  Require all denied
+</FilesMatch>
+
+# Legacy Apache 2.2 fallback
+<IfModule !mod_authz_core.c>
+  Order allow,deny
+  Deny from all
+</IfModule>
+
+# Prevent MIME sniffing
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+</IfModule>

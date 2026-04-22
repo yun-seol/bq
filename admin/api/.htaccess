@@ -1,0 +1,48 @@
+# Enable URL rewriting
+RewriteEngine On
+
+# Set the base path for the API
+RewriteBase /admin/api/
+
+# Prevent Apache from forcing trailing slashes on directory paths (avoids 301)
+DirectorySlash Off
+
+# If the requested file doesn't exist, route to index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+
+# Route all requests (including directory-like paths) to index.php
+RewriteRule ^ index.php [QSA,L]
+
+# Set headers for CORS
+Header set Access-Control-Allow-Origin "*"
+Header set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+Header set Access-Control-Allow-Headers "Content-Type, X-API-KEY, Authorization"
+
+# Handle OPTIONS method for CORS preflight
+RewriteCond %{REQUEST_METHOD} OPTIONS
+RewriteRule ^(.*)$ $1 [R=200,L]
+
+# Set default character set
+AddDefaultCharset UTF-8
+
+# Disable directory listing
+Options -Indexes
+
+# Enable compression for faster loading
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE application/json
+    AddOutputFilterByType DEFLATE application/javascript
+    AddOutputFilterByType DEFLATE text/css
+    AddOutputFilterByType DEFLATE text/html
+    AddOutputFilterByType DEFLATE text/plain
+    AddOutputFilterByType DEFLATE text/xml
+</IfModule>
+
+# Set cache control headers
+<IfModule mod_headers.c>
+    <FilesMatch "\.(json)$">
+        Header set Cache-Control "max-age=0, no-cache, no-store, must-revalidate"
+        Header set Pragma "no-cache"
+        Header set Expires "Wed, 11 Jan 1984 05:00:00 GMT"
+    </FilesMatch>
+</IfModule>

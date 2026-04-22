@@ -1,0 +1,8 @@
+/* Components: Tabs */
+.c-tabs { --tabs-accent:#2563eb; --tabs-muted:#e5e7eb; }
+.c-tabs__nav { display:flex; gap:8px; list-style:none; padding:0; margin:0 0 12px; border-bottom:1px solid var(--tabs-muted); }
+.c-tabs__nav li { padding:8px 12px; border:1px solid transparent; border-bottom:none; border-radius:6px 6px 0 0; cursor:pointer; color:#374151; }
+.c-tabs__nav li.is-active { background:#fff; border-color:var(--tabs-muted); border-bottom-color:#fff; color:#111827; font-weight:600; box-shadow:0 -1px 0 0 var(--tabs-muted), 0 1px 0 0 #fff inset; }
+.c-tabs__panes { border:1px solid var(--tabs-muted); border-radius:0 6px 6px 6px; padding:16px; background:#fff; }
+.c-tabs__pane { display:none; }
+.c-tabs__pane.is-active { display:block; }

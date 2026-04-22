@@ -1,0 +1,10 @@
+{
+    "2025": {
+        "use_holidays": true,
+        "weekly": [
+            1
+        ],
+        "temporary": [],
+        "exclude": []
+    }
+}

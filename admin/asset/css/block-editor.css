@@ -1,0 +1,593 @@
+/* Migrated from /manager/assets/css/block-editor.css */
+/* 블록 에디터 전체 컨테이너 */
+.block-editor-container {
+    min-height: 600px;
+    border: 2px dashed #e0e0e0;
+    border-radius: 8px;
+    position: relative;
+    background: #fafafa;
+    transition: all 0.3s ease;
+}
+
+.block-editor-container.drag-over {
+    border-color: #007bff;
+    background: #f0f8ff;
+}
+
+/* 에디터 헤더 */
+.block-editor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 6px 6px 0 0;
+    margin-bottom: 20px;
+}
+
+.block-editor-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.block-editor-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.block-editor-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.block-editor-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-1px);
+}
+
+.block-editor-btn.primary {
+    background: #28a745;
+}
+
+.block-editor-btn.secondary {
+    background: #6c757d;
+}
+
+/* 블록 팔레트 */
+.block-palette {
+    position: fixed;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    padding: 20px;
+    z-index: 1000;
+    width: 280px;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+/* 고정 팔레트 (JS에서 className='block-palette fixed' 지정) */
+.block-palette.fixed {
+    top: 0;
+    bottom: 0;
+    right: 0;
+    transform: none;
+    border-radius: 0;
+    width: 300px; /* 요청: 300px */
+    max-height: 100vh;
+    box-shadow: -2px 0 12px rgba(0,0,0,0.08);
+    border-left: 1px solid #e5e7eb;
+}
+
+/* 팔레트가 에디터를 가리지 않도록 우측 여백 확보 */
+.block-editor-container {
+    margin-right: 320px; /* 팔레트 너비(300)+여백(20) */
+}
+
+.block-palette-header {
+    text-align: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.block-palette-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+    margin: 0;
+}
+
+.block-categories {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.block-category {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.block-category-header {
+    background: #f8f9fa;
+    padding: 12px 15px;
+    font-weight: 600;
+    color: #495057;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.block-category-header:hover {
+    background: #e9ecef;
+}
+
+.block-category-content {
+    padding: 10px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+.block-item {
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 6px;
+    text-align: center;
+    cursor: grab;
+    transition: all 0.3s ease;
+    background: white;
+    user-select: none;
+}
+
+.block-item:hover {
+    border-color: #007bff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.15);
+}
+
+.block-item:active {
+    cursor: grabbing;
+}
+
+.block-item-icon {
+    font-size: 24px;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.block-item-name {
+    font-size: 12px;
+    font-weight: 500;
+    color: #666;
+}
+
+/* 에디터 캔버스 */
+.block-editor-canvas {
+    min-height: 500px;
+    padding: 20px;
+    background: white;
+    border-radius: 0 0 6px 6px;
+    position: relative;
+}
+
+.block-editor-canvas.empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    color: #999;
+}
+
+.empty-state-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+    opacity: 0.5;
+}
+
+.empty-state-text {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.empty-state-subtext {
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+/* 블록 요소들 */
+.editor-block {
+    position: relative;
+    margin: 15px 0;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.editor-block:hover {
+    border-color: #007bff;
+    box-shadow: 0 2px 8px rgba(0, 123, 255, 0.1);
+}
+
+.editor-block.selected {
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+.editor-block.dragging {
+    opacity: 0.5;
+    transform: rotate(2deg);
+}
+
+/* 블록 컨트롤 */
+.block-controls {
+    position: absolute;
+    top: -35px;
+    right: 0;
+    display: flex;
+    gap: 5px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 10;
+}
+
+.editor-block:hover .block-controls,
+.editor-block.selected .block-controls {
+    opacity: 1;
+}
+
+.block-control-btn {
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 4px;
+    background: #007bff;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    transition: all 0.3s ease;
+}
+
+.block-control-btn:hover {
+    background: #0056b3;
+    transform: scale(1.1);
+}
+
+.block-control-btn.danger {
+    background: #dc3545;
+}
+
+.block-control-btn.danger:hover {
+    background: #c82333;
+}
+
+/* 드롭 존 */
+.drop-zone {
+    height: 40px;
+    border: 2px dashed transparent;
+    border-radius: 4px;
+    margin: 10px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.drop-zone.active {
+    border-color: #007bff;
+    background: rgba(0, 123, 255, 0.05);
+    color: #007bff;
+}
+
+/* 텍스트 블록 */
+.text-block {
+    padding: 20px;
+}
+
+.text-block-content {
+    border: none;
+    outline: none;
+    width: 100%;
+    min-height: 60px;
+    font-size: 16px;
+    line-height: 1.6;
+    resize: vertical;
+    font-family: inherit;
+}
+
+.text-block-content:focus {
+    background: #f8f9fa;
+}
+
+/* 이미지 블록 */
+.image-block {
+    padding: 20px;
+    text-align: center;
+}
+
+.image-block-content {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+.image-upload-area {
+    border: 2px dashed #ccc;
+    border-radius: 6px;
+    padding: 40px 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.image-upload-area:hover {
+    border-color: #007bff;
+    background: rgba(0, 123, 255, 0.05);
+}
+
+.image-upload-icon {
+    font-size: 48px;
+    color: #ccc;
+    margin-bottom: 15px;
+}
+
+.image-upload-text {
+    color: #666;
+    font-size: 16px;
+}
+
+/* 갤러리 블록 */
+.gallery-block {
+    padding: 20px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.gallery-item {
+    position: relative;
+    border-radius: 6px;
+    overflow: hidden;
+    aspect-ratio: 1;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gallery-item-remove {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(220, 53, 69, 0.9);
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+}
+
+/* 테이블 블록 */
+.table-block {
+    padding: 20px;
+    overflow-x: auto;
+}
+
+.table-block table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #dee2e6;
+}
+
+.table-block th,
+.table-block td {
+    padding: 12px;
+    border: 1px solid #dee2e6;
+    text-align: left;
+}
+
+.table-block th {
+    background: #f8f9fa;
+    font-weight: 600;
+}
+
+.table-controls {
+    margin-bottom: 15px;
+    display: flex;
+    gap: 10px;
+}
+
+.table-control-btn {
+    padding: 6px 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background: white;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.table-control-btn:hover {
+    background: #f8f9fa;
+}
+
+/* 버튼 블록 */
+.button-block {
+    padding: 20px;
+    text-align: center;
+}
+
+.button-block-content {
+    display: inline-block;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    background: #007bff;
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.button-block-content:hover {
+    background: #0056b3;
+    transform: translateY(-1px);
+}
+
+/* 구분선 블록 */
+.divider-block {
+    padding: 20px;
+}
+
+.divider-block-content {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #ccc, transparent);
+    border: none;
+}
+
+/* 비디오 블록 */
+.video-block {
+    padding: 20px;
+}
+
+.video-block-content {
+    width: 100%;
+    height: 300px;
+    border-radius: 6px;
+}
+
+.video-upload-area {
+    border: 2px dashed #ccc;
+    border-radius: 6px;
+    padding: 60px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.video-upload-area:hover {
+    border-color: #007bff;
+    background: rgba(0, 123, 255, 0.05);
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+    .block-palette {
+        position: fixed;
+        top: auto;
+        bottom: 0;
+        right: 0;
+        left: 0;
+        transform: none;
+        width: 100%;
+        border-radius: 12px 12px 0 0;
+        max-height: 50vh;
+    }
+    
+    .block-category-content {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+    .block-item {
+        padding: 8px;
+    }
+    
+    .block-item-icon {
+        font-size: 20px;
+        margin-bottom: 4px;
+    }
+    
+    .block-item-name {
+        font-size: 10px;
+    }
+}
+
+/* 로딩 애니메이션 */
+.block-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
+
+.loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #007bff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* 툴팁 */
+.block-tooltip {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 1000;
+}
+
+.block-control-btn:hover .block-tooltip {
+    opacity: 1;
+}
+
+/* 프리뷰 모드 */
+.block-editor-container.preview-mode .block-controls,
+.block-editor-container.preview-mode .drop-zone {
+    display: none;
+}
+
+.block-editor-container.preview-mode .editor-block {
+    border-color: transparent;
+}
+
+.block-editor-container.preview-mode .editor-block:hover {
+    border-color: transparent;
+    box-shadow: none;
+}

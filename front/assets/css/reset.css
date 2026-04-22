@@ -1,0 +1,408 @@
+/*!
+ * Modern CSS Reset with Normalize Features
+ * Inspired by modern-normalize and CSS reset best practices
+ * Optimized for Shinsegae Food design system
+ */
+
+/* Document & Root Elements */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  line-height: 1.15; /* Normalize */
+  -webkit-text-size-adjust: 100%; /* iOS Safari */
+  -moz-tab-size: 4; /* Firefox */
+  tab-size: 4;
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: inherit;
+  line-height: inherit;
+}
+
+/* HTML5 Display Definitions */
+article,
+aside,
+details,
+figcaption,
+figure,
+footer,
+header,
+hgroup,
+main,
+nav,
+section {
+  display: block;
+}
+
+/* Text Elements */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+  margin: 0;
+}
+
+p,
+blockquote,
+pre,
+address {
+  margin: 0;
+}
+
+/* Lists */
+ol,
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+li {
+  margin: 0;
+}
+
+/* Links */
+a {
+  background-color: transparent; /* Normalize */
+  color: inherit;
+  text-decoration: inherit;
+  cursor: pointer;
+}
+
+a:hover {
+  text-decoration: none;
+}
+
+/* Emphasis */
+b,
+strong {
+  font-weight: bolder; /* Normalize */
+}
+
+small {
+  font-size: 80%; /* Normalize */
+}
+
+/* Superscript and Subscript */
+sub,
+sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+sub {
+  bottom: -0.25em;
+}
+
+sup {
+  top: -0.5em;
+}
+
+/* Code */
+code,
+kbd,
+samp,
+pre {
+  font-family: ui-monospace, SFMono-Regular, 'Cascadia Code', 'Roboto Mono', monospace;
+  font-size: 1em; /* Normalize */
+}
+
+/* Horizontal Rule */
+hr {
+  height: 0; /* Normalize */
+  color: inherit; /* Normalize */
+  border-top-width: 1px;
+  border-style: solid;
+  border-color: currentColor;
+  margin: 0;
+}
+
+/* Abbreviation */
+abbr[title] {
+  text-decoration: underline dotted;
+}
+
+/* Media Elements */
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  vertical-align: top;
+}
+
+img {
+  border-style: none; /* Normalize */
+}
+
+svg {
+  overflow: hidden; /* Normalize */
+  fill: currentColor;
+}
+
+/* Form Elements */
+button,
+input,
+optgroup,
+select,
+textarea {
+  font-family: inherit; /* Normalize */
+  font-size: 100%; /* Normalize */
+  line-height: 1.15; /* Normalize */
+  margin: 0; /* Normalize */
+  color: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+button,
+select {
+  text-transform: none; /* Normalize */
+}
+
+button,
+[type='button'],
+[type='reset'],
+[type='submit'] {
+  -webkit-appearance: button; /* Normalize */
+  cursor: pointer;
+}
+
+button:disabled,
+[type='button']:disabled,
+[type='reset']:disabled,
+[type='submit']:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+button::-moz-focus-inner,
+[type='button']::-moz-focus-inner,
+[type='reset']::-moz-focus-inner,
+[type='submit']::-moz-focus-inner {
+  border-style: none;
+  padding: 0;
+}
+
+button:-moz-focusring,
+[type='button']:-moz-focusring,
+[type='reset']:-moz-focusring,
+[type='submit']:-moz-focusring {
+  outline: 1px dotted ButtonText;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+legend {
+  color: inherit; /* Normalize */
+  display: table; /* Normalize */
+  max-width: 100%; /* Normalize */
+  padding: 0; /* Normalize */
+  white-space: normal; /* Normalize */
+}
+
+progress {
+  vertical-align: baseline; /* Normalize */
+}
+
+textarea {
+  overflow: auto; /* Normalize */
+  resize: vertical;
+}
+
+[type='checkbox'],
+[type='radio'] {
+  box-sizing: border-box; /* Normalize */
+  padding: 0; /* Normalize */
+}
+
+[type='number']::-webkit-inner-spin-button,
+[type='number']::-webkit-outer-spin-button {
+  height: auto; /* Normalize */
+}
+
+[type='search'] {
+  -webkit-appearance: textfield; /* Normalize */
+  outline-offset: -2px; /* Normalize */
+}
+
+[type='search']::-webkit-search-decoration {
+  -webkit-appearance: none; /* Normalize */
+}
+
+::-webkit-file-upload-button {
+  -webkit-appearance: button; /* Normalize */
+  font: inherit; /* Normalize */
+}
+
+/* Interactive Elements */
+details {
+  display: block; /* Normalize */
+}
+
+summary {
+  display: list-item; /* Normalize */
+  cursor: pointer;
+}
+
+/* Accessibility */
+[hidden] {
+  display: none !important;
+}
+
+/* Focus Management */
+:focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* Screen Reader Only */
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Tables */
+table {
+  border-collapse: collapse;
+  text-indent: 0; /* Normalize */
+  border-color: inherit; /* Normalize */
+}
+
+thead,
+tbody,
+tfoot,
+tr,
+td,
+th {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+th {
+  font-weight: inherit;
+  text-align: inherit;
+}
+
+/* Smooth Scrolling */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Reduce Motion for Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+  :focus-visible {
+    outline: 3px solid;
+  }
+}
+
+/* Print Styles */
+@media print {
+  *,
+  *::before,
+  *::after {
+    background: transparent !important;
+    color: black !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  a,
+  a:visited {
+    text-decoration: underline;
+  }
+
+  abbr[title]::after {
+    content: " (" attr(title) ")";
+  }
+
+  pre {
+    white-space: pre-wrap !important;
+    border: 1px solid black;
+  }
+
+  blockquote,
+  pre {
+    page-break-inside: avoid;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tr,
+  img {
+    page-break-inside: avoid;
+  }
+
+  img {
+    max-width: 100% !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  p {
+    orphans: 3;
+    widows: 3;
+  }
+
+  h1,
+  h2,
+  h3 {
+    page-break-after: avoid;
+  }
+}
